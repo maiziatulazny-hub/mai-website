@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maiziatul Azni - Portfolio</title>
+    <!-- Google Font for a cute, rounded look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'taupe': '#A1887F',
+                        'light-beige': '#E6E0D4',
+                        'beige': '#F5F5DC',
+                        'deep-brown': '#6D4C41'
+                    },
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom CSS to handle section visibility */
+        .section-hidden { display: none; }
+        .section-active { display: block; }
+        .nav-active { background-color: #6D4C41; color: white; }
+        
+        /* Add a fun, cute pattern to the body */
+        body {
+            background-color: #F5F5DC;
+            background-image: radial-gradient(#EFEFE5 2px, transparent 2px);
+            background-size: 20px 20px;
+        }
+        
+        /* Fade-in animation for a smooth effect */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in { animation: fadeIn 0.6s ease-out; }
+        
+        /* Card hover effect for a professional touch */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Button hover animation */
+        .btn-animation:hover {
+            transform: scale(1.05);
+        }
+
+        /* Cute decorative divider */
+        .divider-cute {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 4rem 0;
+            opacity: 0.7;
+        }
+        .divider-cute::before,
+        .divider-cute::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background-color: #A1887F;
+            border-radius: 9999px;
+        }
+        .divider-cute::before { margin-right: 1.5rem; }
+        .divider-cute::after { margin-left: 1.5rem; }
+        
+        /* CSS for the waving hand animation */
+        @keyframes wave {
+            0% { transform: rotate(0deg); }
+            10% { transform: rotate(-10deg); }
+            20% { transform: rotate(12deg); }
+            30% { transform: rotate(-10deg); }
+            40% { transform: rotate(9deg); }
+            50% { transform: rotate(0deg); }
+            100% { transform: rotate(0deg); }
+        }
+        .wave {
+            animation: wave 2.5s infinite;
+            transform-origin: 70% 70%;
+            display: inline-block;
+        }
+
+        /* Skills bar animation */
+        @keyframes fill-bar {
+            from { width: 0%; }
+            to { width: var(--skill-level); }
+        }
+        .skill-bar-fill {
+            animation: fill-bar 1.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-beige text-gray-800 font-sans">
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-2xl font-bold text-deep-brown">Maiziatul Azni</div>
+                <div class="hidden md:flex space-x-8">
+                    <!-- Navigation buttons for different sections -->
+                    <button onclick="showSection('home')" class="nav-btn px-4 py-2 rounded-lg transition-colors hover:bg-deep-brown hover:text-white nav-active">Home</button>
+                    <button onclick="showSection('resume')" class="nav-btn px-4 py-2 rounded-lg transition-colors hover:bg-deep-brown hover:text-white">Resume</button>
+                    <button onclick="showSection('portfolio')" class="nav-btn px-4 py-2 rounded-lg transition-colors hover:bg-deep-brown hover:text-white">Portfolio</button>
+                    <button onclick="showSection('blog')" class="nav-btn px-4 py-2 rounded-lg transition-colors hover:bg-deep-brown hover:text-white">Blog</button>
+                    <button onclick="showSection('contact')" class="nav-btn px-4 py-2 rounded-lg transition-colors hover:bg-deep-brown hover:text-white">Contact</button>
+                </div>
+                <!-- Mobile menu toggle button -->
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-deep-brown">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile menu links -->
+            <div id="mobile-menu" class="md:hidden hidden pb-4">
+                <button onclick="showSection('home')" class="block w-full text-left px-4 py-2 hover:bg-deep-brown hover:text-white rounded">Home</button>
+                <button onclick="showSection('resume')" class="block w-full text-left px-4 py-2 hover:bg-deep-brown hover:text-white rounded">Resume</button>
+                <button onclick="showSection('portfolio')" class="block w-full text-left px-4 py-2 hover:bg-deep-brown hover:text-white rounded">Portfolio</button>
+                <button onclick="showSection('blog')" class="block w-full text-left px-4 py-2 hover:bg-deep-brown hover:text-white rounded">Blog</button>
+                <button onclick="showSection('contact')" class="block w-full text-left px-4 py-2 hover:bg-deep-brown hover:text-white rounded">Contact</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section: Introduction and Objective -->
+    <section id="home" class="section-active">
+        <div class="bg-gradient-to-br from-beige to-taupe min-h-screen">
+            <div class="max-w-7xl mx-auto px-4 py-20">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="fade-in">
+                        <h1 class="text-5xl font-bold text-deep-brown mb-6">
+                            Hello, I'm Maiziatul Azni <span class="wave">👋</span>
+                        </h1>
+                        <h2 class="text-2xl text-taupe mb-6">Foundation of Management Student</h2>
+                        <p class="text-lg text-gray-700 mb-8 leading-relaxed">
+                            My full name is Maiziatul Azni Binti Mohammad Ali. I am an 18-year-old student currently studying Foundation of Management at Universiti Utara Malaysia. I am passionate about learning new things, and my career objective is to secure a Financial Manager position. I aim to contribute to a company's success by utilizing my expertise in budgeting, financial analysis, and strategic planning to drive sustainable business growth.
+                        </p>
+                        <div class="flex space-x-4">
+                            <button onclick="showSection('resume')" class="border-2 border-deep-brown text-deep-brown px-6 py-3 rounded-lg hover:bg-deep-brown hover:text-white transition-colors btn-animation">View Resume</button>
+                        </div>
+                    </div>
+                    <div class="fade-in">
+                        <div class="flex justify-center relative">
+                            <!-- Decorative border around the image -->
+                            <div class="relative p-2 rounded-xl shadow-lg bg-gradient-to-br from-taupe to-deep-brown">
+                                <div class="bg-beige p-1 rounded-lg">
+                                    <!-- User's provided image -->
+                                    <img src="https://i.postimg.cc/Wb0X8q9n/GRAD-PIC.jpg" alt="Maiziatul Azni Graduation Picture" class="w-full h-auto rounded-lg">
+                                </div>
+                                <div class="absolute inset-0 border-4 border-dashed border-white rounded-xl pointer-events-none"></div>
+                            </div>
+                        </div>
+                        <!-- Placeholder for contact information -->
+                        <div class="mt-8 bg-white p-6 rounded-xl shadow-lg">
+                            <h3 class="text-xl font-semibold text-deep-brown mb-4">Contact Information</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-deep-brown" viewBox="0 0 256 256"><path fill="currentColor" d="M224 48H32a8 8 0 0 0-8 8v144a8 8 0 0 0 8 8h192a8 8 0 0 0 8-8V56a8 8 0 0 0-8-8m-8 16v16.14l-96 64l-96-64V64ZM40 192V88.89l88 58.67a8 8 0 0 0 8 0l88-58.67V192Z"/></svg>
+                                    <span>maiziatulazny@gmail.com</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-deep-brown" viewBox="0 0 256 256"><path fill="currentColor" d="M208 40H48a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16m-48 16a8 8 0 0 1 8 8v16a8 8 0 0 1-16 0V64a8 8 0 0 1 8-8m-32 0a8 8 0 0 1 8 8v16a8 8 0 0 1-16 0V64a8 8 0 0 1 8-8m-32 0a8 8 0 0 1 8 8v16a8 8 0 0 1-16 0V64a8 8 0 0 1 8-8m104 144a8 8 0 0 1-8 8H72a8 8 0 0 1-8-8v-32a8 8 0 0 1 8-8h112a8 8 0 0 1 8 8Z"/></svg>
+                                    <span>01158535383</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <!-- Instagram SVG Icon -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-deep-brown" viewBox="0 0 256 256"><path fill="currentColor" d="M128 80a48 48 0 1 0 48 48a48 48 0 0 0-48-48m0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32m80-112H56a56.06 56.06 0 0 0-56 56v112a56.06 56.06 0 0 0 56 56h152a56.06 56.06 0 0 0 56-56V128a56.06 56.06 0 0 0-56-56m40 168a40 40 0 0 1-40 40H56a40 40 0 0 1-40-40V128a40 40 0 0 1 40-40h152a40 40 0 0 1 40 40Z"/></svg>
+                                    <a href="https://www.instagram.com/nyyrvie__?igsh=MTJ4NWJpdjJ1MGxieQ%3D%3D&utm_source=qr" target="_blank" class="text-gray-700 hover:text-deep-brown transition-colors">nyyrvie__</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Section: Education and Skills -->
+    <section id="resume" class="section-hidden">
+        <div class="max-w-7xl mx-auto px-4 py-20">
+            <h2 class="text-4xl font-bold text-deep-brown mb-12 text-center">My Resume</h2>
+            <div class="flex justify-center card-hover">
+                <img src="https://i.postimg.cc/Dw0mFHSY/Pink-Purple-Blur-Modern-Digital-Marketing-Specialist-Resume.png" alt="Maiziatul Azni's Resume" class="w-full max-w-4xl rounded-xl shadow-lg">
+            </div>
+            
+            <div class="divider-cute">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-taupe" viewBox="0 0 256 256"><path fill="currentColor" d="M128 26a102 102 0 1 0 102 102A102.11 102.11 0 0 0 128 26m0 192a90 90 0 1 1 90-90a90.1 90.1 0 0 1-90 90"/></svg>
+            </div>
+
+            <!-- Skills Section with Progress Bars -->
+            <div class="mt-16">
+                <h3 class="text-3xl font-semibold text-taupe mb-8 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 mr-3 text-deep-brown" viewBox="0 0 256 256"><path fill="currentColor" d="M168 128a40 40 0 1 0-40 40a40 40 0 0 0 40-40M226.79 98.43a8 8 0 0 0-6.19-14.54L190 75.3a8 8 0 0 0-4.6-11.83l-15.54-5.32a8 8 0 0 0-10.4 4.57L144 72l-10.23-28.7a8 8 0 0 0-15.54 0L108 72L91.54 59.34a8 8 0 0 0-10.4-4.57L65.59 75.3a8 8 0 0 0-4.6 11.83l-30.6 8.59a8 8 0 0 0-6.19 14.54l16.1 12.35l-2.48 30.1a8 8 0 0 0 10.46 8.58l18.42-7.14L74.83 176a8 8 0 0 0 1.15 11.23l19.53 14.77a8 8 0 0 0 10.15-.36L128 186.74l22.34 14.88a8 8 0 0 0 10.15.36l19.53-14.77a8 8 0 0 0 1.15-11.23l-7.27-21.05l18.42 7.14a8 8 0 0 0 10.46-8.58l-2.48-30.1Z"/></svg>
+                    My Skills
+                </h3>
+                <div class="space-y-6">
+                    <!-- Skill Item -->
+                    <div class="bg-white p-4 rounded-xl shadow-lg">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-medium text-deep-brown">Budgeting & Financial Analysis</span>
+                            <span class="text-gray-600">90%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-taupe h-2.5 rounded-full skill-bar-fill" style="--skill-level: 90%;"></div>
+                        </div>
+                    </div>
+                    <!-- Skill Item -->
+                    <div class="bg-white p-4 rounded-xl shadow-lg">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-medium text-deep-brown">Strategic Planning</span>
+                            <span class="text-gray-600">85%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-taupe h-2.5 rounded-full skill-bar-fill" style="--skill-level: 85%;"></div>
+                        </div>
+                    </div>
+                    <!-- Skill Item -->
+                    <div class="bg-white p-4 rounded-xl shadow-lg">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-medium text-deep-brown">Communication</span>
+                            <span class="text-gray-600">95%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-taupe h-2.5 rounded-full skill-bar-fill" style="--skill-level: 95%;"></div>
+                        </div>
+                    </div>
+                    <!-- Skill Item -->
+                    <div class="bg-white p-4 rounded-xl shadow-lg">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-medium text-deep-brown">Problem Solving</span>
+                            <span class="text-gray-600">80%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-taupe h-2.5 rounded-full skill-bar-fill" style="--skill-level: 80%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section: Projects, Case Studies, Testimonials -->
+    <section id="portfolio" class="section-hidden">
+        <div class="max-w-7xl mx-auto px-4 py-20">
+            <h2 class="text-4xl font-bold text-deep-brown mb-12 text-center">My Portfolio</h2>
+            
+            <!-- Projects Section -->
+            <div class="mb-16">
+                <h3 class="text-3xl font-semibold text-taupe mb-8 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 mr-3 text-deep-brown" viewBox="0 0 256 256"><path fill="currentColor" d="m229.66 101.66l-96 96A8 8 0 0 1 128 200a8 8 0 0 1-5.66-2.34l-96-96a8 8 0 0 1 11.32-11.32L128 182.34l90.34-90.34a8 8 0 0 1 11.32 11.32"/></svg>
+                    Projects
+                </h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow-lg card-hover">
+                        <img src="https://i.postimg.cc/DyCn39Qf/eco-enzym-project.jpg" alt="Eco-Enzyme Cleaning Solution" class="rounded-xl mb-4">
+                        <h4 class="text-xl font-bold text-deep-brown mb-2">Eco-Enzyme Cleaning Solution</h4>
+                        <p class="text-gray-700 mb-4">Eco-Enzyme Cleaning Solution is a sustainable and eco-friendly product made from the fermentation of kitchen waste such as fruit and vegetable peels, sugar, and water. This project aims to reduce household waste while creating a natural alternative to harmful chemical cleaners. The solution is biodegradable, safe for the environment, and effective in cleaning, deodorizing, and even as a natural fertilizer.</p>
+                        <div class="flex space-x-2">
+                            <a href="https://youtu.be/S6GWTVpojXc" class="bg-deep-brown text-white px-4 py-2 rounded-lg hover:bg-taupe transition-colors btn-animation">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decorative Divider -->
+            <div class="divider-cute">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-taupe" viewBox="0 0 256 256"><path fill="currentColor" d="M128 26a102 102 0 1 0 102 102A102.11 102.11 0 0 0 128 26m0 192a90 90 0 1 1 90-90a90.1 90.1 0 0 1-90 90"/></svg>
+            </div>
+
+            <!-- Case Studies Section -->
+            <div class="mb-16">
+                <h3 class="text-3xl font-semibold text-taupe mb-8 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 mr-3 text-deep-brown" viewBox="0 0 256 256"><path fill="currentColor" d="M228 116.3a12 12 0 0 1-11.8 11.7l-35.4-2.1a12 12 0 0 1-12.2-11.8a12 12 0 0 1 11.8-11.7l35.4 2.1a12 12 0 0 1 12.2 11.8M155.8 190.4a12 12 0 0 1-13.8 10.2l-32.8-5.7a12 12 0 0 1-10.2-13.8a12 12 0 0 1 13.8-10.2l32.8 5.7a12 12 0 0 1 10.2 13.8M100 220a12 12 0 0 1-12-12v-32a12 12 0 0 1 24 0v32a12 12 0 0 1-12 12m-29.2-46a12 12 0 0 1-13.8-10.2l-5.7-32.8a12 12 0 0 1 10.2-13.8a12 12 0 0 1 13.8 10.2l5.7 32.8a12 12 0 0 1-10.2 13.8M228 172a12 12 0 0 1-12 12H40a12 12 0 0 1 0-24h176a12 12 0 0 1 12 12m-40-76a12 12 0 0 1 12 12v32a12 12 0 0 1-24 0V84a12 12 0 0 1 12-12m-32-32a12 12 0 0 1 12 12v32a12 12 0 0 1-24 0V52a12 12 0 0 1 12-12m-48 0a12 12 0 0 1 12 12v32a12 12 0 0 1-24 0V52a12 12 0 0 1 12-12m-48 0a12 12 0 0 1 12 12v32a12 12 0 0 1-24 0V52a12 12 0 0 1 12-12Z"/></svg>
+                    Case Studies
+                </h3>
+                <div class="space-y-8">
+                    <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                        <h4 class="text-2xl font-bold text-deep-brown mb-4">Case Study: Eco-Enzyme Cleaning Solution</h4>
+                        <p class="text-gray-700 mb-4"><strong>Problem:</strong> Most households use chemical-based cleaners that contain toxic substances. These chemicals pollute water systems, harm aquatic life, and may cause health issues with long-term exposure.</p>
+                        <p class="text-gray-700 mb-4"><strong>Solution:</strong> By creating an eco-enzyme solution from kitchen waste, this project reduces organic waste disposal, prevents pollution, and provides a safe, cost-effective cleaning alternative. The fermentation process takes about 3 months but requires minimal resources.</p>
+                        <p class="text-gray-700"><strong>Impact:</strong> The project successfully demonstrates a viable and sustainable alternative to chemical cleaners, contributing to reduced environmental pollution and improved household health. The simple process encourages a do-it-yourself approach to sustainability, inspiring others to adopt eco-friendly practices and reduce their waste footprint.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decorative Divider -->
+            <div class="divider-cute">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-taupe" viewBox="0 0 256 256"><path fill="currentColor" d="M128 26a102 102 0 1 0 102 102A102.11 102.11 0 0 0 128 26m0 192a90 90 0 1 1 90-90a90.1 90.1 0 0 1-90 90"/></svg>
+            </div>
+
+            <!-- Testimonials Section -->
+            <div>
+                <h3 class="text-3xl font-semibold text-taupe mb-8 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 mr-3 text-deep-brown" viewBox="0 0 256 256"><path fill="currentColor" d="M224 48H32a16 16 0 0 0-16 16v128a16 16 0 0 0 16 16h16a8 8 0 0 1 0 16H88a8 8 0 0 1 0 16h80a8 8 0 0 1 0-16h-16a8 8 0 0 1 0-16h16a16 16 0 0 0 16-16v-6.9a8 8 0 0 1 12.8-6.4l24 16a8 8 0 0 0 9.6-12.8l-24-16a16.1 16.1 0 0 0-16-1.55V64a16 16 0 0 0-16-16M32 64h192v112h-22.95l16.18-10.79a8 8 0 0 0-9.66-12.82L192 165a8 8 0 0 1-16 0v-4.9a16.1 16.1 0 0 0-16-1.55L128 181.8a16.1 16.1 0 0 0-16-1.55L88 174.45a16.1 16.1 0 0 0-16 1.55l-24-16a8 8 0 0 0-9.66 12.82L40 176.84V64Z"/></svg>
+                    Testimonials
+                </h3>
+                <div class="space-y-8">
+                     <div class="bg-white p-8 rounded-xl shadow-lg card-hover border-l-4 border-deep-brown">
+                        <p class="text-xl italic text-gray-700 mb-4">"What I love most about eco enzymes is their natural and non-toxic nature. They give me the same cleaning power as chemical products, but without the worry of harming the environment."</p>
+                        <p class="font-bold text-deep-brown">- Classmates</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="section-hidden">
+        <div class="max-w-7xl mx-auto px-4 py-20">
+            <h2 class="text-4xl font-bold text-deep-brown mb-12 text-center">My Vlogs & Blog Posts</h2>
+            
+            <div class="space-y-16">
+                <!-- Blog Post 1: About Me -->
+                <article class="bg-white p-8 rounded-xl shadow-lg">
+                    <h3 class="text-3xl font-semibold text-deep-brown mb-4">About Me</h3>
+                    
+                    <div class="w-full max-w-4xl mx-auto mb-8">
+                        <iframe class="w-full aspect-video rounded-xl shadow-md" src="https://www.youtube.com/embed/5gcnbQSC-OQ" title="Vlog" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <div class="text-center mt-4">
+                            <p class="text-gray-600 max-w-2xl mx-auto">This vlog highlights my work and experiences during my studies.</p>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Hi everyone! My name is Maiziatul Azni. I grew up in Pulau Pinang, a place filled with memories that I will always cherish. Today, I’m excited to share my journey and what inspired me to pursue a Foundation in Management. I’ve always been curious about what makes a company grow and how good planning and decision-making can lead to positive results. That curiosity motivated me to start my studies in management. Currently, I’m enrolled in a Foundation in Management program, which is my first step toward achieving a bigger goal is earning a degree in Finance. I chose this path because I believe management builds essential skills such as leadership, organization, communication, and problem-solving all of which are crucial for my future career.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Throughout this journey, I’ve also learned a lot about myself. I’ve discovered that I’m determined, I enjoy working with others, and I love finding new ways to learn and improve. Whether it’s group projects or personal assignments, I see every challenge as an opportunity to grow.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Looking ahead, I see myself building a career in banking, investment, financial planning, or another area of finance. I want to use my knowledge to help organizations make smart financial decisions while contributing to their growth and success. This journey is not only about academics; it’s also about personal growth. I want to build confidence, improve my communication skills, and develop into someone who can inspire and lead others.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        Thank you for watching my story. I believe that with passion, hard work, and a positive mindset, we can all achieve our goals. And this is just the beginning of my journey .I can’t wait to see what comes next
+                    </p>
+                </article>
+
+                <!-- New Blog Post 3: Mylaksa Work Experience -->
+                <article class="bg-white p-8 rounded-xl shadow-lg">
+                    <h3 class="text-3xl font-semibold text-deep-brown mb-4">My First Work Experience at Mylaksa</h3>
+                    <div class="w-full max-w-4xl mx-auto mb-8">
+                        <iframe class="w-full aspect-video rounded-xl shadow-md" src="https://www.youtube.com/embed/0NEHT3p1B7g" title="Mylaksa Work Experience Vlog" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        After completing my SPM, I decided to gain some real-world experience before starting my studies. I got my first job at Mylaksa, a food and beverage outlet, and it became a chapter of my life that I will never forget. It was exciting at first, but it also came with challenges that taught me lessons about responsibility, teamwork, and personal growth.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        The first few weeks were overwhelming. Everything felt new – the fast pace, the constant flow of customers, and the need to handle tasks quickly and correctly. There were moments when I felt nervous and unsure of myself. One day, after making a few mistakes during a very busy shift, I felt so stressed that I cried in the back room. It was a tough moment, but it also became a turning point for me.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Instead of giving up, I reminded myself why I took the job – to learn, to grow, and to prepare myself for the future. Slowly, I became more confident. I learned how to greet customers with a smile, manage my time better during peak hours, and work closely with my team to keep everything running smoothly.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        Looking back, I realize that my time at Mylaksa was not just about earning money. It was about gaining valuable experience, learning discipline, and building confidence. It also gave me a deeper understanding of how management plays a key role in running a business successfully. These lessons will stay with me as I continue my studies and work toward my future career in finance.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section: Get in touch -->
+    <section id="contact" class="section-hidden">
+        <div class="max-w-6xl mx-auto px-4 py-20">
+            <h2 class="text-4xl font-bold text-deep-brown mb-12 text-center">Get In Touch</h2>
+            
+            <div class="flex justify-center">
+                <!-- Contact Information & Image -->
+                <div class="bg-white rounded-2xl shadow-lg relative p-8 flex flex-col items-center card-hover max-w-lg w-full">
+                    <div class="relative w-full rounded-2xl overflow-hidden mb-6">
+                        <img src="https://i.postimg.cc/4yCW32CH/IMG-1393.jpg" alt="UUM Sintok, Kedah" class="w-full h-auto rounded-xl">
+                    </div>
+                    
+                    <div class="w-full text-center mb-6">
+                        <h4 class="text-2xl font-bold text-deep-brown mb-2">Our Location</h4>
+                        <p class="text-lg text-gray-700">UUM Sintok, Kedah</p>
+                    </div>
+
+                    <div class="w-full border-t border-gray-200 pt-6">
+                        <h4 class="text-xl font-bold text-deep-brown mb-4 text-center">Reach Out to Me</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-center space-x-3">
+                                <!-- Email Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-deep-brown" viewBox="0 0 256 256"><path fill="currentColor" d="M224 48H32a8 8 0 0 0-8 8v144a8 8 0 0 0 8 8h192a8 8 0 0 0 8-8V56a8 8 0 0 0-8-8m-8 16v16.14l-96 64l-96-64V64ZM40 192V88.89l88 58.67a8 8 0 0 0 8 0l88-58.67V192Z"/></svg>
+                                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=maiziatulazny@gmail.com" target="_blank" class="text-lg text-gray-700 hover:text-deep-brown transition-colors duration-200">maiziatulazny@gmail.com</a>
+                            </div>
+                            <div class="flex items-center justify-center space-x-3">
+                                <!-- Phone Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-deep-brown" viewBox="0 0 256 256"><path fill="currentColor" d="M208 40H48a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16m-48 16a8 8 0 0 1 8 8v16a8 8 0 0 1-16 0V64a8 8 0 0 1 8-8m-32 0a8 8 0 0 1 8 8v16a8 8 0 0 1-16 0V64a8 8 0 0 1 8-8m-32 0a8 8 0 0 1 8 8v16a8 8 0 0 1-16 0V64a8 8 0 0 1 8-8m104 144a8 8 0 0 1-8 8H72a8 8 0 0 1-8-8v-32a8 8 0 0 1 8-8h112a8 8 0 0 1 8 8Z"/></svg>
+                                <a href="tel:01158535383" class="text-lg text-gray-700 hover:text-deep-brown transition-colors duration-200">01158535383</a>
+                            </div>
+                            <div class="flex items-center justify-center space-x-3">
+                                <!-- Instagram SVG Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-deep-brown" viewBox="0 0 256 256"><path fill="currentColor" d="M128 80a48 48 0 1 0 48 48a48 48 0 0 0-48-48m0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32m80-112H56a56.06 56.06 0 0 0-56 56v112a56.06 56.06 0 0 0 56 56h152a56.06 56.06 0 0 0 56-56V128a56.06 56.06 0 0 0-56-56m40 168a40 40 0 0 1-40 40H56a40 40 0 0 1-40-40V128a40 40 0 0 1 40-40h152a40 40 0 0 1 40 40Z"/></svg>
+                                <a href="https://www.instagram.com/nyyrvie__?igsh=MTJ4NWJpdjJ1MGxieQ%3D%3D&utm_source=qr" target="_blank" class="text-lg text-gray-700 hover:text-deep-brown transition-colors duration-200">nyyrvie__</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-deep-brown text-white py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Maiziatul Azni</h3>
+                    <p class="text-gray-300 mb-4">Passionate about learning new things and driven to become a Financial Manager.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Quick Links</h3>
+                    <div class="space-y-2">
+                        <button onclick="showSection('home')" class="block text-gray-300 hover:text-white transition-colors">Home</button>
+                        <button onclick="showSection('resume')" class="block text-gray-300 hover:text-white transition-colors">Resume</button>
+                        <button onclick="showSection('portfolio')" class="block text-gray-300 hover:text-white transition-colors">Portfolio</button>
+                        <button onclick="showSection('blog')" class="block text-gray-300 hover:text-white transition-colors">Blog</button>
+                        <button onclick="showSection('contact')" class="block text-gray-300 hover:text-white transition-colors">Contact</button>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Get In Touch</h3>
+                    <div class="space-y-2 text-gray-300">
+                        <p>📧 
+                            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=maiziatulazny@gmail.com" target="_blank" class="hover:text-white transition-colors">maiziatulazny@gmail.com</a>
+                        </p>
+                        <p> 01158535383</p>
+                        <p>📍 Universiti Utara Malaysia</p>
+                        <p>
+                            <a href="https://www.instagram.com/nyyrvie__?igsh=MTJ4NWJpdjJ1MGxieQ%3D%3D&utm_source=qr" target="_blank" class="hover:text-white transition-colors">
+                                📸 nyyrvie__
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-deep-brown-600 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2024 Maiziatul Azni. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.classList.remove('section-active');
+                section.classList.add('section-hidden');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionName);
+            if(targetSection) {
+                targetSection.classList.remove('section-hidden');
+                targetSection.classList.add('section-active');
+            }
+            
+            // Update navigation buttons
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('nav-active');
+            });
+            
+            // Add active class to clicked button
+            const activeBtn = document.querySelector(`.nav-btn[onclick="showSection('${sectionName}')"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('nav-active');
+            }
+            
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.add('hidden');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+        
+        // Add fade-in animation to elements when they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all cards and sections
+        document.addEventListener('DOMContentLoaded', () => {
+            const elementsToObserve = document.querySelectorAll('.card-hover, .fade-in');
+            elementsToObserve.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
